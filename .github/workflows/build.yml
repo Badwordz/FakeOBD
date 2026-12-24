@@ -1,0 +1,26 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sketch: FakeOBD_ESP32
+            fqbn: esp32:esp32:esp32:PartitionScheme=huge_app
+          - sketch: FakeOBD_AtomLite
+            fqbn: esp32:esp32:m5stack_atom:PartitionScheme=huge_app
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: arduino-cli core update-index
+      - run: arduino-cli core install esp32:esp32@3.3.12
+      - run: arduino-cli compile --fqbn "${{ matrix.fqbn }}" "${{ matrix.sketch }}"
