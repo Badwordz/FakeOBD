@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://badwordz.github.io/FakeOBD/"><img alt="Flash from your browser" src="https://img.shields.io/badge/%E2%9A%A1%20Flash%20from%20your%20browser-34d399?style=for-the-badge&labelColor=0b0f17"></a>
+</p>
+
+<p align="center">
   <img alt="ESP32" src="https://img.shields.io/badge/ESP32-DevKit-34d399?style=flat-square&labelColor=0b0f17">
   <img alt="M5Stack Atom Lite" src="https://img.shields.io/badge/M5Stack-Atom%20Lite-34d399?style=flat-square&labelColor=0b0f17">
   <img alt="Arduino" src="https://img.shields.io/badge/Arduino-esp32%20core%203.x-38bdf8?style=flat-square&labelColor=0b0f17">
@@ -17,9 +21,19 @@ Building an app, dashboard or gadget that needs OBD data? Then you know the rout
 
 > FakeOBD only simulates. It does not connect to a car, so always do a final check of your project with a real vehicle.
 
-## Quick start
+## Quick start: flash from your browser
 
-You need an ESP32 DevKit or an M5Stack Atom Lite, a USB cable and the [Arduino IDE](https://www.arduino.cc/en/software).
+You need an ESP32 DevKit or an M5Stack Atom Lite and a USB data cable. Nothing to install.
+
+1. Open the **[web flasher](https://badwordz.github.io/FakeOBD/)** in desktop Chrome, Edge or Opera.
+2. Plug in your board, choose it on the page and press *Install*.
+3. [Connect your project](#connect-your-project). The drive starts as soon as the board has power.
+
+You need an original ESP32. The S2, S3, C3 and C6 have no Bluetooth Classic.
+
+## Build it yourself
+
+Do this if you want to change names, passwords or the simulated car. You need the [Arduino IDE](https://www.arduino.cc/en/software).
 
 1. **Download** this repository (*Code > Download ZIP*) and unzip it.
 2. **Install the board package**: in the Arduino IDE, open the *Boards Manager* and install **esp32 by Espressif Systems**, version 3.x. No other libraries are needed.
@@ -38,9 +52,7 @@ You need an ESP32 DevKit or an M5Stack Atom Lite, a USB cable and the [Arduino I
    | Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) | Huge APP (3MB No OTA/1MB SPIFFS) |
    | Upload Speed | default | 115200 |
 
-5. **Upload.** The drive starts as soon as the board has power.
-
-You need an original ESP32. The S2, S3, C3 and C6 have no Bluetooth Classic.
+5. **Upload.**
 
 ## Connect your project
 
@@ -147,5 +159,7 @@ The simulated car uses ISO 9141-2. Other valid requests, such as the VIN (mode `
 ## License
 
 [MIT](LICENSE)
+
+The web flasher uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (Apache-2.0).
 
 FakeOBD is an independent hobby project and is not affiliated with Elm Electronics or M5Stack.
