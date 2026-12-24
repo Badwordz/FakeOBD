@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<title>FakeOBD · Web flasher</title>
+<meta name="description" content="Flash FakeOBD, an ELM327 OBD-II simulator, to an ESP32 or M5Stack Atom Lite straight from your browser.">
+<meta property="og:title" content="FakeOBD web flasher">
+<meta property="og:description" content="Test your OBD app at your desk, not in your car. Flash the simulator from your browser.">
+<meta property="og:image" content="https://badwordz.github.io/FakeOBD/assets/banner.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<style>
+:root{--bg:#0b0f17;--card:#131a26;--card2:#182131;--bd:#243049;--tx:#e6edf7;--mut:#8a97ad;--ac:#38bdf8;--ac2:#34d399;--ok:#34d399;--wn:#fbbf24;--er:#f87171}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);min-height:100vh;
+background:radial-gradient(1100px 600px at 8% -10%,#16223a 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0c2f33 0,transparent 55%),var(--bg)}
+a{color:var(--ac)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 70px}
+.hero{border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #0008}
+.hero img{display:block;width:100%;height:auto}
+h2{font-size:1.25em;margin:34px 0 10px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#0b0f17;font-weight:800;font-size:.8em}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 6px 26px #0006}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+label{display:block;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+select{width:100%;padding:.65em .8em;background:#0e1522;border:1px solid var(--bd);color:var(--tx);border-radius:9px;font:inherit}
+select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #38bdf833}
+.hint{color:var(--mut);font-size:.88em;margin:8px 0 0}
+.flash{text-align:center;padding:26px 18px}
+esp-web-install-button button,.btn{background:linear-gradient(90deg,#34d399,#38bdf8);color:#06131a;border:0;padding:.85em 1.8em;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;font-size:1.05em;box-shadow:0 6px 22px #38bdf844}
+esp-web-install-button button:hover,.btn:hover{filter:brightness(1.1)}
+.warn{display:none;border:1px solid var(--wn);background:#2a2208;border-radius:12px;padding:14px 16px;margin:18px 0}
+.ok{color:var(--ok)}
+code,kbd{font:.9em ui-monospace,Consolas,monospace;background:#0e1522;border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
+table{width:100%;border-collapse:collapse;font-size:.92em}
+td,th{padding:7px 6px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+ol,ul{padding-left:1.3em}
+li{margin:5px 0}
+.mut{color:var(--mut)}
+footer{margin-top:40px;color:var(--mut);font-size:.88em;text-align:center}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--bd);border-radius:99px;font-size:.78em;color:var(--mut)}
+.boards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border:0;padding:0;margin:0}
+.boards label{display:block;margin:0;text-transform:none;letter-spacing:0;font-size:1em;font-weight:400;color:var(--tx);cursor:pointer}
+.boards input{accent-color:var(--ac2);margin:0 8px 0 0}
+.boards label:has(input:checked){border-color:var(--ac2);box-shadow:0 0 0 2px #34d39944}
+.boards label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.boards span{display:block;color:var(--mut);font-size:.88em;margin-top:6px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero"><img src="assets/banner.png" alt="FakeOBD: test your OBD app at your desk, not in your car" width="1280" height="640"></div>
+
+<div id="unsupported" class="warn">
+  <b>This browser cannot flash devices.</b> The web flasher needs Web Serial: use desktop <b>Chrome, Edge or Opera</b>.
+  You can also build the sketch yourself, see the <a href="https://github.com/Badwordz/FakeOBD#build-it-yourself">instructions</a>.
+</div>
+
+<h2><span class="n">1</span> Choose your board</h2>
+<fieldset class="boards" aria-label="Board">
+  <label class="card"><input type="radio" name="board" value="esp32" checked><b>ESP32 DevKit</b>
+    <span>Boards with an original ESP32 (ESP32-WROOM) and at least 4 MB flash. LED on GPIO2.</span></label>
+  <label class="card"><input type="radio" name="board" value="atomlite"><b>M5Stack Atom Lite</b>
+    <span>Uses the RGB LED and the front button.</span></label>
+</fieldset>
+<p class="hint">The ESP32-S2, S3, C3 and C6 do not work: they have no Bluetooth Classic.</p>
+
+<h2><span class="n">2</span> Flash</h2>
+<div class="card flash">
+  <esp-web-install-button id="installer" manifest="manifests/esp32.json">
+    <button slot="activate">Connect &amp; install FakeOBD</button>
+    <span slot="unsupported" class="mut">Your browser does not support Web Serial.</span>
+    <span slot="not-allowed" class="mut">The flasher needs HTTPS (or localhost).</span>
+  </esp-web-install-button>
+  <p class="hint">Selected: <b id="selected">ESP32 DevKit</b></p>
+  <p class="hint">Plug the board in with a USB data cable and choose its serial port. This replaces the firmware that is on the board. If connecting fails on a DevKit, hold <kbd>BOOT</kbd> while it connects.</p>
+</div>
+
+<h2><span class="n">3</span> Connect your project</h2>
+<div class="card scroll">
+  <table>
+    <thead><tr><th>Connection</th><th>Name</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Bluetooth Classic</td><td><code>OBDII</code></td><td>PIN <code>1234</code></td></tr>
+      <tr><td>Wi-Fi</td><td><code>WiFi_OBDII</code></td><td>open network, <code>192.168.0.10</code>, port <code>35000</code></td></tr>
+      <tr><td>Bluetooth LE</td><td><code>OBDBLE</code></td><td>service <code>FFF0</code>, notify <code>FFF1</code>, write <code>FFF2</code></td></tr>
+    </tbody>
+  </table>
+  <p class="hint">The drive starts as soon as the board has power. Press <b>Logs &amp; Console</b> in the install dialog to follow it. The LED blinks slowly until a device connects.</p>
+</div>
+
+<h2>Downloads</h2>
+<div class="card scroll">
+  <p class="mut" style="margin-top:0">Built from the sketches in the repository with arduino-esp32 core 3.3.12. Each file is a complete image for offset <code>0x0</code>.</p>
+  <table>
+    <thead><tr><th>Board</th><th>File</th><th>SHA-256 (first 16)</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32 DevKit</td><td><a href="firmware/fakeobd-esp32.bin">fakeobd-esp32.bin</a></td><td><code>ee9a1ef151e78a3a</code></td></tr>
+      <tr><td>M5Stack Atom Lite</td><td><a href="firmware/fakeobd-atomlite.bin">fakeobd-atomlite.bin</a></td><td><code>d7b3b395dc36a263</code></td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Complete checksums: <a href="firmware/SHA256SUMS">SHA256SUMS</a></p>
+</div>
+
+<footer>
+  <span class="pill">Hobby project, use at your own risk</span><br><br>
+  <a href="https://github.com/Badwordz/FakeOBD">Source on GitHub</a> · MIT licence · Flashing is done by
+  <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> (Apache-2.0), hosted on this page.
+</footer>
+</div>
+
+<script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('installer'), sel=document.getElementById('selected'),
+      radios=document.querySelectorAll('input[name=board]');
+  function update(){
+    var r=document.querySelector('input[name=board]:checked');
+    btn.setAttribute('manifest','manifests/'+r.value+'.json');
+    sel.textContent=r.parentNode.querySelector('b').textContent;
+  }
+  radios.forEach(function(r){r.addEventListener('change',update)}); update();
+  if(!('serial' in navigator)) document.getElementById('unsupported').style.display='block';
+})();
+</script>
+</body>
+</html>
