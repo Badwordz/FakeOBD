@@ -1,0 +1,16 @@
+{
+  "name": "FakeOBD (M5Stack Atom Lite)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "../firmware/fakeobd-atomlite.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

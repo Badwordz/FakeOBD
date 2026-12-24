@@ -1,0 +1,16 @@
+{
+  "name": "FakeOBD (ESP32 DevKit)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "../firmware/fakeobd-esp32.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
