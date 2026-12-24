@@ -74,6 +74,16 @@ Use whichever connection your project supports.
 - **iPhone and iPad**: Bluetooth LE or Wi-Fi.
 - **ESP32-S3, C3 or C6 projects**: Bluetooth LE or Wi-Fi.
 
+### Try it with Torque
+
+No project of your own yet, or want to check that the simulator works? Try it with Torque, a well-known OBD app for Android: [Torque Lite](https://play.google.com/store/apps/details?id=org.prowl.torquefree) (free) or [Torque Pro](https://play.google.com/store/apps/details?id=org.prowl.torque) (paid).
+
+1. In the Bluetooth settings of your phone, pair with `OBDII`, PIN `1234`.
+2. In Torque, open *Settings > OBD2 Adapter Settings*, set the connection type to *Bluetooth* and choose `OBDII` as the device.
+3. Go back to the main screen and open *Realtime Information* to see the gauges move, or *Fault Codes* to read P0133.
+
+**iPhone or iPad:** Torque is an Android app. Use an OBD app from the App Store that supports ELM327 adapters over Wi-Fi or Bluetooth LE. For Wi-Fi, join `WiFi_OBDII` first and enter `192.168.0.10`, port `35000`, in the app.
+
 ### Try it by hand
 
 Join the `WiFi_OBDII` network and open a raw TCP connection to `192.168.0.10`, port `35000`, for example with PuTTY (connection type *Raw*) or `nc 192.168.0.10 35000`. Commands must end with a carriage return.
@@ -168,4 +178,4 @@ The simulated car uses ISO 9141-2. Other valid requests, such as the VIN (mode `
 
 The web flasher uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (Apache-2.0).
 
-FakeOBD is an independent hobby project and is not affiliated with Elm Electronics or M5Stack.
+FakeOBD is an independent hobby project and is not affiliated with Elm Electronics, M5Stack or the developer of Torque.
