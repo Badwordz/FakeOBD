@@ -19,6 +19,12 @@ Building an app, dashboard or gadget that needs OBD data? Then you know the rout
 
 **FakeOBD brings the car to your desk.** It turns an ESP32 or an M5Stack Atom Lite into an ELM327 OBD-II dongle in a car that is always driving. Your project connects to it over Bluetooth, Bluetooth LE or Wi-Fi and gets live data, fault codes and battery voltage, just as it would from a real dongle.
 
+**Three ways to connect, all active at the same time:**
+
+- **Bluetooth Classic (SPP):** name `OBDII`, PIN `1234`
+- **Wi-Fi:** network `WiFi_OBDII` (open), `192.168.0.10:35000`
+- **Bluetooth LE:** name `OBDBLE`, service `FFF0` (`FFF1` notify, `FFF2` write)
+
 > FakeOBD only simulates. It does not connect to a car, so always do a final check of your project with a real vehicle.
 
 ## Quick start: flash from your browser
